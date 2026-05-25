@@ -1,0 +1,9 @@
+\chapter{BÀI TOÁN VÀ BỘ DỮ LIỆU}
+
+Chương này mô tả chi tiết bài toán nghiên cứu thông qua bộ dữ liệu VLSP2025-LegalSML Public Test, bao gồm ba tác vụ thành phần, định dạng đầu vào/đầu ra của từng tác vụ, các thách thức đặc thù và phương pháp đánh giá được sử dụng trong báo cáo nghiên cứu.
+
+\section{Tổng quan bài toán pháp lý}
+
+Bài toán được nghiên cứu trong báo cáo này xuất phát từ cuộc thi VLSP2025-LegalSML, nhằm xây dựng một mô hình ngôn ngữ nhỏ (không quá bốn tỷ tham số) có khả năng hỗ trợ các tác vụ pháp lý tiếng Việt. Khác với các hệ thống hỏi đáp pháp lý thông thường chỉ tập trung vào một dạng câu hỏi, bài toán này yêu cầu một mô hình duy nhất giải quyết đồng thời ba tác vụ có bản chất khác nhau: suy luận tự nhiên (NLI), trắc nghiệm (Multiple Choice) và suy luận tam đoạn luận (Syllogism). Điều này phản ánh đúng yêu cầu thực tế của một trợ lý pháp lý: vừa phải truy hồi chính xác tri thức luật, vừa phải suy luận có cấu trúc khi áp dụng pháp luật vào tình huống cụ thể.
+
+Bộ dữ liệu Public Test gồm tổng cộng 440 mẫu, được phân bổ tương đối đều cho ba tác vụ: 150 mẫu NLI, 146 mẫu trắc nghiệm và 144 mẫu tam đoạn luận. Bộ dữ liệu được tải trực tiếp từ HuggingFace Hub thông qua ba subset \texttt{nli\_questions}, \texttt{multichoice\_questions} và \texttt{syllogism\_questions}. Quy mô nhỏ của bộ dữ liệu chính là một trong những thách thức cốt lõi mà báo cáo nghiên cứu phải giải quyết thông qua chiến lược tổng hợp dữ liệu trình bày ở Chương~3.

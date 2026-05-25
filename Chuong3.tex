@@ -1,0 +1,7 @@
+\chapter{PHƯƠNG PHÁP ĐỀ XUẤT}
+
+Chương này trình bày phương pháp đề xuất của báo cáo nghiên cứu, bao gồm pipeline tổng thể, quy trình tổng hợp dữ liệu kết hợp hai chiến lược (few-shot và aspect-based Chain-of-Thought), hai giai đoạn huấn luyện (QLoRA theo tác vụ và tinh chỉnh toàn phần), thư viện tăng tốc Unsloth cùng các kỹ thuật tối ưu để toàn bộ quy trình chạy được trên môi trường notebook miễn phí (Kaggle/Colab) với GPU T4 16GB.
+
+\section{Pipeline tổng thể}
+
+Phương pháp đề xuất tổ chức thành năm giai đoạn liên tiếp như minh họa ở Hình~\ref{fig:pipeline}. Giai đoạn đầu tiên là chuẩn bị dữ liệu gốc: tải 440 mẫu từ ba subset, thực hiện phân tích khám phá (EDA) và chuyển đổi sang định dạng hội thoại của Qwen. Giai đoạn thứ hai là tổng hợp dữ liệu, kết hợp hai chiến lược few-shot (A) và aspect-based (B) để xây dựng tập huấn luyện gồm khoảng 2.346 mẫu sinh. Giai đoạn thứ ba huấn luyện ba adapter QLoRA riêng biệt cho ba tác vụ. Giai đoạn thứ tư hợp nhất ba adapter bằng nội suy tuyến tính rồi tinh chỉnh toàn phần mô hình đã hợp nhất. Giai đoạn cuối cùng đánh giá mô hình trên ba tác vụ. Quy trình này kế thừa kiến trúc hai giai đoạn LoRA-to-Full của MinLegal~\cite{luan2025minlegal}, đồng thời tích hợp ý tưởng phân rã theo khía cạnh của Bosch@AI~\cite{quang2025bosch} vào pipeline sinh dữ liệu.

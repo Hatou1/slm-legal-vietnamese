@@ -1,0 +1,11 @@
+\chapter{KIẾN THỨC CƠ SỞ VÀ CÁC CÔNG TRÌNH LIÊN QUAN}
+
+Chương này trình bày những kiến thức nền tảng phục vụ cho nghiên cứu, bao gồm mô hình ngôn ngữ nhỏ, các kỹ thuật tinh chỉnh LoRA/QLoRA, đặc thù của bài toán xử lý ngôn ngữ tự nhiên trong lĩnh vực pháp lý tiếng Việt và một số công trình nghiên cứu liên quan.
+
+\section{Mô hình ngôn ngữ nhỏ}
+
+Trong những năm gần đây, các mô hình ngôn ngữ lớn (Large Language Model -- LLM) dựa trên kiến trúc Transformer đã đạt được nhiều kết quả nổi bật trong các tác vụ xử lý ngôn ngữ tự nhiên. Tuy nhiên, phần lớn các mô hình này có kích thước rất lớn, thường lên tới hàng chục hoặc hàng trăm tỷ tham số, dẫn đến chi phí huấn luyện và triển khai cao. Điều này gây khó khăn khi áp dụng trong môi trường có tài nguyên tính toán hạn chế.
+
+Để giải quyết vấn đề đó, mô hình ngôn ngữ nhỏ (Small Language Model -- SLM) được xem như một hướng tiếp cận phù hợp hơn trong nhiều bài toán thực tế. Các SLM thường có quy mô từ vài trăm triệu đến khoảng mười tỷ tham số, giúp giảm đáng kể yêu cầu về bộ nhớ và thời gian suy luận nhưng vẫn duy trì được hiệu năng tương đối tốt trên các tác vụ chuyên biệt. Ngoài ra, việc triển khai cục bộ các mô hình nhỏ còn giúp tăng khả năng bảo mật dữ liệu và thuận lợi hơn trong quá trình tinh chỉnh theo từng miền ứng dụng cụ thể, chẳng hạn như lĩnh vực pháp lý.
+
+Qwen3~\cite{yang2025qwen3} là họ mô hình ngôn ngữ mã nguồn mở do Alibaba phát triển, bao gồm nhiều phiên bản với kích thước từ 0.6B đến 235B tham số. Mô hình hỗ trợ 119 ngôn ngữ, trong đó có tiếng Việt, đồng thời cung cấp cả chế độ suy luận có tư duy (thinking mode) và chế độ phản hồi nhanh. Trong khuôn khổ cuộc thi VLSP2025-LegalSLM, ban tổ chức cung cấp mô hình \texttt{qwen3-4b-legal-pretrain}, là phiên bản Qwen3-4B đã được tiền huấn luyện bổ sung trên dữ liệu pháp lý tiếng Việt. Việc sử dụng mô hình này giúp nghiên cứu có thể tập trung vào giai đoạn tinh chỉnh theo chỉ dẫn thay vì phải xây dựng tri thức miền từ đầu.

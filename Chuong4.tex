@@ -1,0 +1,7 @@
+\chapter{THỰC NGHIỆM VÀ THẢO LUẬN}
+
+Chương này trình bày môi trường thực nghiệm, quá trình chuẩn bị dữ liệu, kết quả của hai giai đoạn huấn luyện, phân tích đóng góp của từng chiến lược sinh dữ liệu và phân tích lỗi của mô hình đề xuất.
+
+\section{Môi trường thực nghiệm}
+
+Toàn bộ thực nghiệm được thực hiện trên nền tảng Kaggle Notebook (gói GPU miễn phí). Cấu hình sử dụng GPU NVIDIA Tesla T4 16GB VRAM: tuy Kaggle cấp phát hai GPU T4 nhưng quá trình huấn luyện qua Unsloth chỉ dùng một GPU duy nhất với mức tiêu thụ bộ nhớ dưới 15GB ngay cả ở bước tinh chỉnh toàn phần. Mã nguồn tự động phát hiện loại GPU và điều chỉnh siêu tham số: trên T4 sử dụng kích thước batch 2, hệ số tích lũy gradient 16 và độ chính xác fp16; nếu chạy trên A100 (40GB) sẽ tự chuyển sang batch 8, tích lũy 4 và bf16, giữ kích thước batch hiệu dụng bằng 32 trong cả hai trường hợp. Các kết quả báo cáo trong chương này đều thu được trên GPU T4.
